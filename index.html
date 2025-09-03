@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscription aux activités – Paroisse Notre-Dame du Liban à Paris</title>
+  <style>
+    :root { --bg:#f7f7fb; --card:#ffffff; --text:#111827; --muted:#6b7280; --primary:#0ea5e9; --primary-dark:#0284c7; --radius:16px; }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--text);line-height:1.5}
+    .wrap{max-width:880px;margin:32px auto;padding:0 16px} header{text-align:center;margin-bottom:24px}
+    header h1{margin:0 0 8px;font-size:1.6rem} header p{margin:0;color:var(--muted)}
+    .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+    .grid{display:grid;gap:16px} @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+    fieldset{border:1px solid #e5e7eb;border-radius:12px;padding:16px} legend{padding:0 8px;font-weight:600}
+    label{display:block;margin:6px 0} .row{display:grid;gap:8px} .row.inline{grid-template-columns:auto 1fr;align-items:center}
+    input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;background:#fff}
+    textarea{min-height:90px} input:focus,textarea:focus{border-color:var(--primary)}
+    .note{color:var(--muted)} .hint{font-size:.9rem;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    button,.btn-link{appearance:none;border:none;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:600;background:var(--primary);color:#fff;text-decoration:none;display:inline-block}
+    button:hover,.btn-link:hover{background:var(--primary-dark)} .btn-secondary{background:#e5e7eb;color:#111827}
+    .hidden{display:none!important} .result{margin-top:18px} .error{color:#dc2626;font-weight:600}
+    .final-block{background:#f0f9ff;border:1px solid #bae6fd;padding:14px;border-radius:12px} .final-block ul{margin:8px 0 0 20px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Inscription aux activités – Paroisse Notre-Dame du Liban à Paris</h1>
+      <p class="note">Après validation, un récap vous donne les consignes et liens WhatsApp.</p>
+    </header>
+
+    <main class="card">
+      <form id="inscriptionForm" novalidate>
+        <fieldset>
+          <legend>Pour qui est cette inscription ?</legend>
+          <label class="row inline"><input type="radio" name="for" value="adult" checked> <span>Pour moi (adulte)</span></label>
+          <label class="row inline"><input type="radio" name="for" value="child"> <span>Pour mon enfant</span></label>
+          <p id="childNote" class="hint hidden">Vous avez indiqué une inscription pour votre enfant : merci de saisir ses informations ci-dessous.</p>
+        </fieldset>
+
+        <div class="grid two" style="margin-top:14px">
+          <div class="row"><label for="lastname">Nom *</label><input id="lastname" name="lastname" type="text" required></div>
+          <div class="row"><label for="firstname">Prénom *</label><input id="firstname" name="firstname" type="text" required></div>
+        </div>
+
+        <div class="grid two">
+          <div class="row"><label for="dob">Date de naissance *</label><input id="dob" name="dob" type="date" required></div>
+          <div class="row"><label for="phone">Téléphone (WhatsApp si possible) *</label><input id="phone" name="phone" type="tel" required></div>
+        </div>
+
+        <div class="row"><label for="address">Adresse *</label><textarea id="address" name="address" required></textarea></div>
+        <div class="row"><label for="email">Adresse e-mail *</label><input id="email" name="email" type="email" required></div>
+
+        <fieldset id="childrenActivities" class="hidden" style="margin-top:8px">
+          <legend>Activités pour les enfants</legend>
+          <p class="hint">Les activités ont lieu le samedi. Vous pouvez choisir plusieurs activités.</p>
+          <label><input type="checkbox" name="act_child" value="Chevaliers de Marie (Fersen) 12-"> Chevaliers de Marie (Fersen) 12-</label>
+          <label><input type="checkbox" name="act_child" value="Avant-Gardistes de Marie (Talaih) 13+"> Avant-Gardistes de Marie (Talaih) 13+</label>
+          <label><input type="checkbox" name="act_child" value="Chorale des enfants"> Chorale des enfants</label>
+          <label><input type="checkbox" name="act_child" value="Première Communion"> Première Communion</label>
+          <label><input type="checkbox" name="act_child" value="Servants d’autel"> Servants d’autel</label>
+          <label><input type="checkbox" name="act_child" value="Cours d’arabe pour enfants"> Cours d’arabe pour enfants</label>
+          <label><input type="checkbox" name="act_child" value="Scoutisme"> Scoutisme</label>
+        </fieldset>
+
+        <fieldset id="adultActivities" style="margin-top:8px">
+          <legend>Activités pour les adultes</legend>
+          <p class="hint">Vous pouvez choisir plusieurs activités.</p>
+          <label><input type="checkbox" name="act_adult" value="MDJ – Mouvement des Jeunes (18-30)"> MDJ – Mouvement des Jeunes (18-30)</label>
+          <label><input type="checkbox" name="act_adult" value="MDJ – chorale des jeunes"> MDJ – chorale des jeunes</label>
+          <label><input type="checkbox" name="act_adult" value="MDJ – équipe de sports (association sportive)"> MDJ – équipe de sports (association sportive)</label>
+          <label><input type="checkbox" name="act_adult" value="Jeunes Pros (30+)"> Jeunes Pros (30+)</label>
+          <label><input type="checkbox" name="act_adult" value="Bib-liro-groupe"> Bib-liro-groupe</label>
+          <label><input type="checkbox" name="act_adult" value="Grands clercs (servants d’autel)"> Grands clercs (servants d’autel)</label>
+          <label><input type="checkbox" name="act_adult" value="Cours de libanais"> Cours de libanais</label>
+          <label><input type="checkbox" name="act_adult" value="Cours de syriaque"> Cours de syriaque</label>
+          <label><input type="checkbox" name="act_adult" value="Cours d’arabe littéraire"> Cours d’arabe littéraire</label>
+          <label><input type="checkbox" name="act_adult" value="Équipe miséricorde"> Équipe miséricorde</label>
+          <label><input type="checkbox" name="act_adult" value="Confrérie Notre-Dame du Liban"> Confrérie Notre-Dame du Liban</label>
+          <label><input type="checkbox" name="act_adult" value="Chorale ND du Liban"> Chorale ND du Liban</label>
+          <label><input type="checkbox" name="act_adult" value="Chorale maronite française"> Chorale maronite française</label>
+          <label><input type="checkbox" name="act_adult" value="Équipe Média"> Équipe Média</label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Valider l’inscription</button>
+          <button type="reset" class="btn-secondary" id="resetBtn">Réinitialiser</button>
+        </div>
+
+        <p id="formError" class="error hidden" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <div id="result" class="result hidden" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script>
+    // ========= CONFIG =========
+    const PARISH_NAME = "Paroisse Notre-Dame du Liban à Paris";
+    const BASIN_ENDPOINT = "https://usebasin.com/f/905267cc4c66"; // <-- remplace par ton URL Basin
+    const CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb4CcUJ7Noa7s70Njo3H";
+
+    const LINKS = {
+      "MDJ – Mouvement des Jeunes (18-30)": "https://chat.whatsapp.com/KjIbFZn7oiS8gAi3lLYGe4?mode=ems_copy_t",
+      "MDJ – chorale des jeunes": "",
+      "MDJ – équipe de sports (association sportive)": "https://chat.whatsapp.com/LKSHqC927G0AC64P3Ur1bN?mode=ems_share_c",
+      "Jeunes Pros (30+)": "https://chat.whatsapp.com/CTxejRc5LdW54Cb11tbhMF?mode=ems_copy_t",
+      "Bib-liro-groupe": "https://chat.whatsapp.com/HjFPZo0WrQsCUkme3Dabm5?mode=ems_wa_t",
+      "Grands clercs (servants d’autel)": "",
+      "Cours de libanais": "https://chat.whatsapp.com/HS1uRVOzJfQ7H0WS31rv8l?mode=ems_copy_t",
+      "Cours de syriaque": "https://chat.whatsapp.com/FFqI0ivRgB02PW7SAaKYYP?mode=ems_copy_t",
+      "Cours d’arabe littéraire": "https://chat.whatsapp.com/HQgrDBwnOjBG3v8TvVp0v7?mode=ems_copy_t",
+      "Équipe miséricorde": "",
+      "Confrérie Notre-Dame du Liban": "",
+      "Chorale ND du Liban": "",
+      "Chorale maronite française": "",
+      "Équipe Média": "",
+      // Enfants
+      "Chevaliers de Marie (Fersen) 12-": "",
+      "Avant-Gardistes de Marie (Talaih) 13+": "",
+      "Chorale des enfants": "",
+      "Première Communion": "",
+      "Servants d’autel": "",
+      "Cours d’arabe pour enfants": "",
+      "Scoutisme": ""
+    };
+
+    const ACTIONS = {
+      adult: {
+        "MDJ – Mouvement des Jeunes (18-30)": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "MDJ – chorale des jeunes": { type: "text", message: "Merci de venir un dimanche soir à la messe de 18h00 et de contacter Elias ALBONA." },
+        "MDJ – équipe de sports (association sportive)": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Jeunes Pros (30+)": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Bib-liro-groupe": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Grands clercs (servants d’autel)": { type: "text", message: "Merci de contacter John ELHAGE au +33 7 50 67 76 36." },
+        "Cours de libanais": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Cours de syriaque": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Cours d’arabe littéraire": { type: "link", message: "Merci de rejoindre le groupe WhatsApp" },
+        "Équipe miséricorde": { type: "text", message: "Vous serez recontacté(e)." },
+        "Confrérie Notre-Dame du Liban": { type: "text", message: "Merci de contacter Najat RKEIBY au +33 6 21 61 07 89." },
+        "Chorale ND du Liban": { type: "text", message: "Merci de venir un dimanche à la messe de 11h00 et contacter Georges DACCACHE." },
+        "Chorale maronite française": { type: "text", message: "Merci de venir un samedi soir à la messe de 18h30 et de contacter Héléna ALAMIL ou José LAMEH." },
+        "Équipe Média": { type: "text", message: "Merci de contacter José LAMEH via WhatsApp au +33 6 23 89 51 33." }
+      },
+      child: {
+        "Chevaliers de Marie (Fersen) 12-": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Maria GHRAICHI au +33 7 48 50 25 30." },
+        "Avant-Gardistes de Marie (Talaih) 13+": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Nadine LAMEH au +33 6 34 64 73 15." },
+        "Chorale des enfants": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Héléna ALAMIL au +33 6 01 07 48 49." },
+        "Première Communion": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Héléna ALAMIL au +33 6 01 07 48 49." },
+        "Servants d’autel": { type: "text", message: "Merci d'envoyer un message via WhatsApp à John ELHAGE au +33 7 50 67 76 36." },
+        "Cours d’arabe pour enfants": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Hélène HAYDAMOUS au +33 6 81 79 41 90." },
+        "Scoutisme": { type: "text", message: "Merci d'envoyer un message via WhatsApp à Marc GEMAYEL au +33 6 99 11 78 80." }
+      }
+    };
+
+    // ========= LOGIQUE =========
+    const form = document.getElementById('inscriptionForm');
+    const result = document.getElementById('result');
+    const formError = document.getElementById('formError');
+    const childrenBlock = document.getElementById('childrenActivities');
+    const adultBlock = document.getElementById('adultActivities');
+    const childNote = document.getElementById('childNote');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function toggleBlocks() {
+      const who = (new FormData(form).get('for')) || 'adult';
+      const isChild = who === 'child';
+      childrenBlock.classList.toggle('hidden', !isChild);
+      adultBlock.classList.toggle('hidden', isChild);
+      childNote.classList.toggle('hidden', !isChild);
+    }
+
+    form.addEventListener('change', (e) => { if (e.target.name === 'for') toggleBlocks(); });
+    resetBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        formError.classList.add('hidden');
+        result.classList.add('hidden');
+        result.innerHTML = '';
+        toggleBlocks();
+      }, 0);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      // Validation
+      const requiredIds = ['lastname','firstname','dob','phone','address','email'];
+      for (const id of requiredIds) {
+        const el = document.getElementById(id);
+        if (!el.value || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value))) {
+          el.focus();
+          return showError('Merci de compléter correctement tous les champs obligatoires.');
+        }
+      }
+
+      const fd = new FormData(form);
+      const who = fd.get('for') || 'adult';
+      const isChild = who === 'child';
+      const activities = Array.from(document.querySelectorAll(isChild ? 'input[name="act_child"]:checked' : 'input[name="act_adult"]:checked')).map(i => i.value);
+      if (activities.length === 0) return showError('Merci de sélectionner au moins une activité.');
+
+      const payload = {
+        parish: PARISH_NAME,
+        for: isChild ? 'child' : 'adult',
+        lastname: fd.get('lastname').trim(),
+        firstname: fd.get('firstname').trim(),
+        dob: fd.get('dob'),
+        address: fd.get('address').trim(),
+        phone: fd.get('phone').trim(),
+        email: fd.get('email').trim(),
+        activities
+      };
+
+      // ===== Envoi vers Basin (form-urlencoded recommandé) =====
+      let sentInfoHtml = '';
+      try {
+        const formData = new URLSearchParams();
+        Object.entries(payload).forEach(([k, v]) => {
+          formData.append(k, Array.isArray(v) ? v.join(', ') : v);
+        });
+        const resp = await fetch(BASIN_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        });
+        sentInfoHtml = resp.ok
+          ? '<p class="hint" style="margin:4px 0 0">✔ Inscription reçue (enregistrée côté admin).</p>'
+          : '<p class="error" style="margin:4px 0 0">⚠ Envoi non confirmé (vérifiez votre endpoint Basin).</p>';
+      } catch (err) {
+        sentInfoHtml = '<p class="error" style="margin:4px 0 0">⚠ Impossible de contacter l’endpoint. Vérifiez l’URL Basin.</p>';
+      }
+
+      // ===== RÉCAP : un seul encadré bleu =====
+      const parts = [];
+      parts.push(`<div class="final-block">`);
+      parts.push(`<p>Merci d'avoir rempli le formulaire.</p>`);
+      if (sentInfoHtml) parts.push(sentInfoHtml);
+      parts.push(`<p>Veuillez d'abord suivre la chaîne WhatsApp pour toutes les infos de notre paroisse :</p>`);
+      parts.push(`<p><a class="btn-link" href="${escapeAttr(CHANNEL_LINK)}" target="_blank" rel="noopener">Suivre la chaîne WhatsApp de la paroisse</a></p>`);
+      parts.push('<div class="divider" style="height:1px;background:#bae6fd;margin:12px 0;"></div>');
+      parts.push('<p><strong>Ensuite, selon chaque activité choisie :</strong></p>');
+      parts.push('<ul>');
+      activities.forEach(act => {
+        const link = LINKS[act] || '';
+        const conf = (ACTIONS[isChild ? 'child' : 'adult'] || {})[act];
+        const message = conf ? conf.message : 'Vous serez recontacté(e).';
+        const isLinkType = conf && conf.type === 'link';
+        const safeAct = escapeHtml(act);
+        const safeMsg = escapeHtml(message);
+        if (isLinkType && link) {
+          parts.push(`<li><strong>${safeAct}</strong> — ${safeMsg} <a class="btn-link" href="${escapeAttr(link)}" target="_blank" rel="noopener">Rejoindre le groupe</a></li>`);
+        } else if (isLinkType && !link) {
+          parts.push(`<li><strong>${safeAct}</strong> — ${safeMsg} (lien communiqué séparément)</li>`);
+        } else {
+          parts.push(`<li><strong>${safeAct}</strong> — ${safeMsg}</li>`);
+        }
+      });
+      parts.push('</ul>');
+      parts.push(`</div>`);
+
+      result.innerHTML = parts.join('\n');
+      result.classList.remove('hidden');
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function showError(msg){ formError.textContent = msg; formError.classList.remove('hidden'); result.classList.add('hidden'); result.innerHTML=''; }
+    function escapeHtml(str){ return String(str).replace(/[&<>\"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\\'':'&#39;'}[s])); }
+    function escapeAttr(str){ return escapeHtml(str); }
+    toggleBlocks();
+  </script>
+</body>
+</html>
